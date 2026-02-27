@@ -454,3 +454,37 @@ if __name__ == "__main__":
     # Create and run the MCP server
     mcp = create_mcp_server()
     mcp.run() 
+def main():
+    """Main entry point for the MCP server"""
+    # Ensure FastMCP is available
+    try:
+        import fastmcp
+    except ImportError:
+        print("[ERROR] FastMCP not found. Install with:")
+        print("pip install fastmcp")
+        sys.exit(1)
+
+    # Load environment variables from .env file if it exists
+    try:
+        from dotenv import load_dotenv
+        if Path(".env").exists():
+            load_dotenv()
+            print("[INFO] Loaded environment overrides from .env file")
+    except ImportError:
+        # python-dotenv not installed, skip
+        pass
+
+    # Get configuration for display
+    config = get_configuration()
+
+    print(f"[MCP] Starting Documentation Server")
+    print(f"[DB] Database: {config['db_path']}")
+    print(f"[DOCS] Documentation: {config['docs_name']}")
+    print(f"[URL] Base URL: {config['base_url'] or 'Not configured'}")
+    print(f"[NAME] Server Name: {config['server_name']}")
+    print(f"[CONFIG] Config Source: config.py + environment overrides")
+    print(f"[STATUS] Server ready for MCP connections...")
+
+    # Create and run the MCP server
+    mcp = create_mcp_server()
+    mcp.run()

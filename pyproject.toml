@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_dragomirweb-crawl4claude"
+version = "0.1.0"
+description = "A comprehensive documentation scraping and MCP server toolkit"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "dragomirweb"}
+]
+keywords = ["mcp", "documentation", "scraper", "fastmcp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "crawl4ai>=0.6.3",
+    "fastmcp",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+    "ruff",
+]
+
+[project.scripts]
+crawl4claude-mcp = "mcp_docs_server:main"
+
+[project.urls]
+Homepage = "https://github.com/iflow-mcp/dragomirweb-crawl4claude"
+Repository = "https://github.com/iflow-mcp/dragomirweb-crawl4claude"
+
+[tool.setuptools]
+py-modules = ["config", "mcp_docs_server", "docs_scraper", "query_docs", "example_llm_usage"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["utils"]
+exclude = ["tests*", "docs*"]
+
+[tool.setuptools.package-data]
+utils = ["*.py"]

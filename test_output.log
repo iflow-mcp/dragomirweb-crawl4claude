@@ -1,0 +1,61 @@
+2026-02-27 01:52:38,380 - INFO - 🚀 启动MCP服务器: /app/auto-mcp-upload/.venv/bin/crawl4claude-mcp 
+2026-02-27 01:52:40,383 - INFO - ✅ MCP服务器启动成功
+2026-02-27 01:52:40,383 - INFO - 📤 发送请求: initialize
+2026-02-27 01:52:40,385 - INFO - 📥 收到响应: 1
+2026-02-27 01:52:40,385 - INFO - ✅ 初始化成功
+2026-02-27 01:52:40,385 - INFO - 📤 发送请求: tools/list
+2026-02-27 01:52:40,387 - INFO - 📥 收到响应: 2
+2026-02-27 01:52:40,387 - INFO - 🛠️  成功获取到 5 个工具:
+2026-02-27 01:52:40,387 - INFO -    1. search_documentation
+2026-02-27 01:52:40,387 - INFO -       描述: Search through documentation content.
+
+Args:
+    query: Search query text
+    limit: Maximum number of results (default from config)
+    section: Optional section to search within
+
+Returns:
+    List of matching pages with snippets and metadata
+2026-02-27 01:52:40,387 - INFO -       参数: ['query', 'limit', 'section']
+2026-02-27 01:52:40,387 - INFO - 
+2026-02-27 01:52:40,387 - INFO -    2. get_documentation_sections
+2026-02-27 01:52:40,387 - INFO -       描述: Get all available documentation sections with statistics.
+
+Returns:
+    List of sections with page counts and word counts
+2026-02-27 01:52:40,387 - INFO -       参数: []
+2026-02-27 01:52:40,387 - INFO - 
+2026-02-27 01:52:40,387 - INFO -    3. get_page_content
+2026-02-27 01:52:40,387 - INFO -       描述: Get the full content of a specific documentation page.
+
+Args:
+    url: URL of the page to retrieve
+    
+Returns:
+    Page content including title, section, and full markdown
+2026-02-27 01:52:40,387 - INFO -       参数: ['url']
+2026-02-27 01:52:40,387 - INFO - 
+2026-02-27 01:52:40,387 - INFO -    4. browse_section
+2026-02-27 01:52:40,387 - INFO -       描述: Browse all pages in a specific documentation section.
+
+Args:
+    section: Name of the section to browse
+    limit: Maximum number of pages to return (default from config)
+    
+Returns:
+    List of pages in the section, ordered by word count
+2026-02-27 01:52:40,387 - INFO -       参数: ['section', 'limit']
+2026-02-27 01:52:40,387 - INFO - 
+2026-02-27 01:52:40,387 - INFO -    5. get_documentation_stats
+2026-02-27 01:52:40,387 - INFO -       描述: Get overall statistics about the documentation database.
+
+Returns:
+    Statistics including total pages, words, sections, and top sections
+2026-02-27 01:52:40,387 - INFO -       参数: []
+2026-02-27 01:52:40,387 - INFO - 
+2026-02-27 01:52:40,387 - INFO - 🎉 所有测试通过！
+2026-02-27 01:52:40,394 - INFO - 🧹 服务器进程已清理
+
+🔄 开始测试...
+
+✅ 测试成功！MCP服务器可以正常调用list_tools

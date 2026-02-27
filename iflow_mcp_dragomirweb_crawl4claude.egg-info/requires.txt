@@ -1,0 +1,8 @@
+crawl4ai>=0.6.3
+fastmcp
+python-dotenv
+
+[dev]
+pytest
+black
+ruff
